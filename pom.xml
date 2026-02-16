@@ -71,18 +71,22 @@
 		</dependency>
 
 		<dependency>
-
 			<groupId>org.flywaydb</groupId>
-
-			<artifactId>flyway-core</artifactId>
-
+			<artifactId>flyway-database-postgresql</artifactId>
 		</dependency>
+
 
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -94,12 +98,34 @@
 			<plugin>
 				<groupId>org.flywaydb</groupId>
 				<artifactId>flyway-maven-plugin</artifactId>
+
 				<configuration>
 					<url>jdbc:postgresql://localhost:5432/postgres</url>
 					<user>postgres</user>
 					<password>dev_pw</password>
 				</configuration>
 			</plugin>
+			
+			<plugin>
+                <artifactId>maven-resources-plugin</artifactId>
+                <executions>
+                      <execution>
+                          <id>copy-resources</id>
+                          <phase>validate</phase>
+                          <goals><goal>copy-resources</goal></goals>
+                          <configuration>
+                              <outputDirectory>${basedir}/src/main/resources/static/</outputDirectory >
+                              <resources>
+                                  <resource>
+                                      <directory>${basedir}/angularclient/dist/angularclient/browser</directory >
+                                  </resource>
+                              </resources>
+                          </configuration>
+                      </execution>
+                </executions>
+            </plugin>
 		</plugins>
+
 	</build>
+
 </project>
