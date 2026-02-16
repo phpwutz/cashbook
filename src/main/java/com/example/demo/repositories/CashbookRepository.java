@@ -9,7 +9,7 @@ import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
 import com.example.demo.entities.Cashbook;
 
-@RepositoryRestResource(collectionResourceRel = "cashbooks", path = "cashbooks")
+//@RepositoryRestResource(collectionResourceRel = "cashbooks", path = "cashbooks")
 public interface CashbookRepository
 		extends PagingAndSortingRepository<Cashbook, Long>, CrudRepository<Cashbook, Long> {
 

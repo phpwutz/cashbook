@@ -19,6 +19,6 @@ export class App {
   
   ngOnInit(): void {
 	console.log('ngoninit');
-	this.http.get('/api/hello').subscribe(console.log);
+	//this.http.get('/api/hello').subscribe(console.log);
   }
 }
