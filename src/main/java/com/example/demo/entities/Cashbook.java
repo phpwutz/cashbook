@@ -1,9 +1,13 @@
 package com.example.demo.entities;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Cashbook {
@@ -14,6 +18,10 @@ public class Cashbook {
 	
 	private String name;
 
+    @OneToMany
+    @JoinColumn(name = "cashbook_id")
+    private List<CashbookEntry> entries;
+    
 	public Long getId() {
 		return id;
 	}
