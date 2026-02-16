@@ -1,1 +1,31 @@
-<p>cashbook-overview works!</p>
+<h3>Pick a Cashbook</h3>
+<table>
+	<thead>
+		<tr>
+			<th>
+				ID
+			</th>
+			<th>
+				Name
+			</th>
+		</tr>
+	</thead>
+	@for (cashbook of cashbooks(); track cashbook.id) {
+	<tr>
+		<td>
+			{{ cashbook.id }}
+		</td>
+		<td>
+			{{ cashbook.name }}
+		</td>
+	</tr>
+	}
+</table>
+
+
+{{model |json}}
+
+<form (ngSubmit)="onSubmit()" #actorForm="ngForm">
+	<input type="text" [(ngModel)]="model.name" name="name" #name="ngModel" />
+	<input type="submit" value="Add new Cashbook" />
+</form>

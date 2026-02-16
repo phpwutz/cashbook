@@ -49,11 +49,11 @@ public class DemoApplication {
 
 
 	@PostMapping(path = "/cashbooks/add")
-	public @ResponseBody String addNewCashbook(@RequestBody CreateCashbookDto dto) {
+	public @ResponseBody Cashbook addNewCashbook(@RequestBody CreateCashbookDto dto) {
 		Cashbook c = new Cashbook();
 		c.setName(dto.name);
 		cashbookRepository.save(c);
-		return "Saved";
+		return c;
 	}
 	
 
