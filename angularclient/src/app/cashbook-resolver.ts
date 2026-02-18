@@ -1,7 +1,5 @@
-import { RedirectCommand, ResolveFn, Router } from '@angular/router';
-import { CashbookStore } from './cashbook-store';
+import { ResolveFn } from '@angular/router';
 import { inject } from '@angular/core';
-import { catchError, of } from 'rxjs';
 import { Cashbook } from './cashbook-overview/cashbook';
 import { HttpClient } from '@angular/common/http';
 

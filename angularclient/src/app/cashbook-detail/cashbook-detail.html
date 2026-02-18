@@ -1,8 +1,51 @@
 <h2>Cashbook: {{ cashbook()?.name }}</h2>
 
-View:
-<button>Day</button>
-<button>Month</button>
-<button>Year</button>
+<!--View:-->
+<!--<button>Day</button>-->
+<!--<button>Month</button>-->
+<!--<button>Year</button>-->
 
-<app-cashbook-entry-form />
+
+<app-cashbook-entry-form [cashbook_id]="cashbook()?.id" />
+
+<p-table [value]="entries()" [tableStyle]="{ 'min-width': '50rem' }">
+  <ng-template #header>
+    <tr>
+      <th>
+        ID
+      </th>
+      <th>
+        Name
+      </th>
+      <th>
+        Date
+      </th>
+      <th>
+        Amount IN
+      </th>
+      <th>
+        Amount OUT
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-entry>
+    <tr>
+      <td>
+        {{ entry.id }}
+      </td>
+      <td>
+        <a href="cashbookentries/{{ entry.id}}">{{ entry.description}}</a>
+      </td>
+      <td>
+        {{ entry.calyear }} {{ entry.calmonth}} {{ entry.calday }}
+      </td>
+      <td>
+        {{ entry.amountIn }}
+      </td>
+      <td>
+        {{ entry.amountOut }}
+      </td>
+    </tr>
+
+  </ng-template>
+</p-table>

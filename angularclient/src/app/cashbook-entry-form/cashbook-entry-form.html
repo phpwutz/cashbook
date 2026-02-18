@@ -1,7 +1,30 @@
-<form>
-	<input type="text" placeholder="Booking text" />
-	<input type="text" placeholder="Booking date" name="bookingDate" />
-	<input type="text" placeholder="Amount in" name="amountIn" />
-	<input type="text" placeholder="Amount out" name="amountOut" />
-	<input type="submit" value="Record" />
+<form (ngSubmit)="onSubmit()" #actorForm="ngForm">
+
+  <p-fluid class="card flex flex-wrap gap-4">
+    <div class="mb-4 p-8">
+      <div class="flex-auto">
+        <label class="mb-2 font-bold block" for="description">Booking Text</label>
+        <input id="description" name="description" pInputText [(ngModel)]="model.description" autocomplete="off"/>
+      </div>
+      <div class="flex-auto">
+        <label class="mb-2 font-bold block" for="caldate">Booking Date</label>
+        <p-datepicker [(ngModel)]="model.caldate" name="caldate" dateFormat="12/mm/yy"/>
+      </div>
+
+      <div class="flex-auto">
+        <label class="mb-2 font-bold block" for="amountIn">Amount In</label>
+        <p-inputnumber [(ngModel)]="model.amountIn" name="amountIn" inputId="amountIn" mode="decimal"
+                       [minFractionDigits]="2"
+                       [maxFractionDigits]="5"/>
+      </div>
+      <div class="flex-auto">
+        <label class="mb-2 font-bold block" for="amountOut">Amount Out</label>
+        <p-inputnumber [(ngModel)]="model.amountOut" name="amountOut" inputId="amountOut" mode="decimal"
+                       [minFractionDigits]="2"
+                       [maxFractionDigits]="5"/>
+      </div>
+
+      <p-button type="submit">Record Entry</p-button>
+    </div>
+  </p-fluid>
 </form>

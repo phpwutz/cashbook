@@ -1,11 +1,55 @@
-import { Component } from '@angular/core';
+import {Component, Inject, Input, signal} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+
+import {CreateCashbookEntry} from './cashbook-entry';
+import {FormsModule} from '@angular/forms';
+import {DatePickerModule} from 'primeng/datepicker';
+import { FloatLabelModule } from 'primeng/floatlabel';
+import { InputTextModule } from 'primeng/inputtext';
+import {CardModule} from 'primeng/card';
+import {InputNumberModule} from 'primeng/inputnumber';
+import {FluidModule} from 'primeng/fluid';
+import {ButtonModule} from 'primeng/button';
+enum ViewMode{
+  Month = "month",
+  Year = "year",
+}
+
 
 @Component({
   selector: 'app-cashbook-entry-form',
-  imports: [],
+  imports: [
+    FormsModule,
+    FloatLabelModule,
+    InputTextModule,
+    InputNumberModule,
+    ButtonModule,
+    DatePickerModule,
+    FluidModule,
+    CardModule
+  ],
   templateUrl: './cashbook-entry-form.html',
   styleUrl: './cashbook-entry-form.css',
 })
 export class CashbookEntryForm {
+  model!: CreateCashbookEntry;
+  @Input({required: true}) cashbook_id!: string;
 
+  constructor(
+    @Inject(HttpClient) protected http: HttpClient,
+  ) {
+    this.model = new CreateCashbookEntry(new Date(),  "", 0, 0);
+  }
+
+
+  onSubmit() {
+    console.log('submit', this.model);
+    this.http.post('/api/cashbooks/' + parseInt(this.cashbook_id) + '/add_entry', {
+      ...this.model,
+      cashbook_id: this.cashbook_id
+    })
+      .subscribe(() => {
+        console.log('saved');
+      });
+  }
 }

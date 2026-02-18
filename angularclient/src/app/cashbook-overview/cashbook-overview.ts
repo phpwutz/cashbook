@@ -2,8 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, Inject, signal } from '@angular/core';
 import { Cashbook, CreateCashbookDto } from './cashbook';
 import { FormsModule } from '@angular/forms';
-import { AsyncPipe, JsonPipe } from '@angular/common';
-import { Observable, startWith, Subject, switchMap } from 'rxjs';
+import { JsonPipe } from '@angular/common';
 
 @Component({
     selector: 'app-cashbook-overview',
@@ -15,7 +14,7 @@ export class CashbookOverview {
     constructor(
         @Inject(HttpClient) protected http: HttpClient,
     ) {}
-	
+
     cashbooks = signal<Cashbook[]>([]);
     model = new CreateCashbookDto("");
     submitted = false;
