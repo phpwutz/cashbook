@@ -1,6 +1,10 @@
 package com.example.demo;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.Spliterator;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
@@ -16,17 +20,23 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import com.example.demo.dto.CashbookDto;
+import com.example.demo.dto.CashbookEntryDto;
 import com.example.demo.dto.CreateCashbookDto;
+import com.example.demo.dto.CreateCashbookEntryDto;
 import com.example.demo.entities.Cashbook;
+import com.example.demo.entities.CashbookEntry;
+import com.example.demo.repositories.CashbookEntryRepository;
 import com.example.demo.repositories.CashbookRepository;
-
 
 @SpringBootApplication
 @RestController
 public class DemoApplication {
 	@Autowired
 	private CashbookRepository cashbookRepository;
-	
+	@Autowired
+	private CashbookEntryRepository cashbookEntryRepository;
+
 	@Bean
 	public WebMvcConfigurer corsConfigurer() {
 		return new WebMvcConfigurer() {
@@ -36,23 +46,26 @@ public class DemoApplication {
 			}
 		};
 	}
-	
-	
+
 	@GetMapping("/hello")
 	public String hello(@RequestParam(value = "name", defaultValue = "World") String name) {
 		return String.format("Hello %s!", name);
 	}
 
 	@GetMapping(path = "/cashbooks/list")
-	public @ResponseBody Iterable<Cashbook> getCashbooksList() {
-		return cashbookRepository.findAll();
+	public @ResponseBody List<CashbookDto> getCashbooksList() {
+		Stream<Cashbook> s = StreamSupport.stream(cashbookRepository.findAll().spliterator(), false);
+		return s.map(cb -> {
+			return CashbookDto.fromEntity(cb);
+		}).toList();
 	}
 
 	@GetMapping(path = "/cashbooks/{id}")
-	public @ResponseBody Optional<Cashbook> getCashbookSingle(@PathVariable Long id) {
-		return cashbookRepository.findById(id);
+	public @ResponseBody CashbookDto getCashbookSingle(@PathVariable Long id) {
+		Cashbook cb = cashbookRepository.findById(id).orElseThrow();
+		return CashbookDto.fromEntity(cb);
 	}
-	
+
 	@PostMapping(path = "/cashbooks/add")
 	public @ResponseBody Cashbook addNewCashbook(@RequestBody CreateCashbookDto dto) {
 		Cashbook c = new Cashbook();
@@ -60,11 +73,32 @@ public class DemoApplication {
 		cashbookRepository.save(c);
 		return c;
 	}
-	
 
-	
+	@PostMapping(path = "/cashbooks/{id}/add_entry")
+	public @ResponseBody CashbookEntryDto addEntryToCashbook(@RequestBody CreateCashbookEntryDto dto) {
+		CashbookEntry ce = new CashbookEntry();
+		Cashbook cashbook = cashbookRepository.findById(dto.cashbook_id).orElseThrow();
 
-	
+		ce.setAmountIn(dto.amountIn);
+		ce.setAmountOut(dto.amountOut);
+		ce.setCalday(dto.calday);
+		ce.setCalmonth(dto.calmonth);
+		ce.setCalyear(dto.calyear);
+		ce.setDescription(dto.description);
+		ce.setCashbook(cashbook);
+		cashbookEntryRepository.save(ce);
+		return CashbookEntryDto.fromEntity(ce);
+	}
+
+	@GetMapping(path = "/cashbooks/{id}/entries")
+	public @ResponseBody Iterable<CashbookEntryDto> getCashbookEntries(@PathVariable Long id) {
+		Cashbook cashbook = cashbookRepository.findById(id).orElseThrow();
+		return cashbookEntryRepository.findByCashbook(cashbook).stream().map(ce -> {
+			return CashbookEntryDto.fromEntity(ce);
+		}).toList();
+
+	}
+
 	public static void main(String[] args) {
 		SpringApplication.run(DemoApplication.class, args);
 	}

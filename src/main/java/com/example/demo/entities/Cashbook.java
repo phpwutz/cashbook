@@ -15,17 +15,23 @@ public class Cashbook {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long id;
-	
+
 	private String name;
 
-    @OneToMany
-    @JoinColumn(name = "cashbook_id")
-    private List<CashbookEntry> entries;
-    
+	@OneToMany(mappedBy = "cashbook")
+	private List<CashbookEntry> entries;
+
+	public List<CashbookEntry> getEntries() {
+		return entries;
+	}
+
+	public void setEntries(List<CashbookEntry> entries) {
+		this.entries = entries;
+	}
+
 	public Long getId() {
 		return id;
 	}
-
 
 	public String getName() {
 		return name;
