@@ -1,4 +1,4 @@
-<h2>Cashbook: {{ cashbook()?.name }}</h2>
+<h2 class="text-2xl font-bold">Cashbook: {{ cashbook()?.name }}</h2>
 
 <!--View:-->
 <!--<button>Day</button>-->
@@ -6,7 +6,7 @@
 <!--<button>Year</button>-->
 
 
-<app-cashbook-entry-form [cashbook_id]="cashbook()?.id" />
+<app-cashbook-entry-form [cashbook_id]="cashbook()?.id" (entryCreated)="reloadEntries()" />
 
 <p-table [value]="entries()" [tableStyle]="{ 'min-width': '50rem' }">
   <ng-template #header>
@@ -34,10 +34,10 @@
         {{ entry.id }}
       </td>
       <td>
-        <a href="cashbookentries/{{ entry.id}}">{{ entry.description}}</a>
+        {{ entry.description}}
       </td>
       <td>
-        {{ entry.calyear }} {{ entry.calmonth}} {{ entry.calday }}
+        {{ entry.calyear }}-{{ entry.calmonth}}-{{ entry.calday }}
       </td>
       <td>
         {{ entry.amountIn }}

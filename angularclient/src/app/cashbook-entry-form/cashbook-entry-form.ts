@@ -1,4 +1,4 @@
-import {Component, Inject, Input, signal} from '@angular/core';
+import {Component, EventEmitter, Inject, Input, Output, signal} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 
 import {CreateCashbookEntry} from './cashbook-entry';
@@ -33,6 +33,7 @@ enum ViewMode{
 })
 export class CashbookEntryForm {
   model!: CreateCashbookEntry;
+  @Output() entryCreated = new EventEmitter<CreateCashbookEntry>();
   @Input({required: true}) cashbook_id!: string;
 
   constructor(
@@ -46,10 +47,15 @@ export class CashbookEntryForm {
     console.log('submit', this.model);
     this.http.post('/api/cashbooks/' + parseInt(this.cashbook_id) + '/add_entry', {
       ...this.model,
+      caldate: null,
+      calday: this.model.caldate.getDate(),
+      calmonth: this.model.caldate.getMonth() + 1,
+      calyear: this.model.caldate.getFullYear(),
       cashbook_id: this.cashbook_id
     })
       .subscribe(() => {
         console.log('saved');
+        this.entryCreated.emit(this.model);
       });
   }
 }
