@@ -1,31 +1,27 @@
-<h3>Pick a Cashbook</h3>
-<table>
-	<thead>
-		<tr>
-			<th>
-				ID
-			</th>
-			<th>
-				Name
-			</th>
-		</tr>
-	</thead>
-	@for (cashbook of cashbooks(); track cashbook.id) {
-	<tr>
-		<td>
-			{{ cashbook.id }}
-		</td>
-		<td>
-			<a href="cashbooks/{{ cashbook.id}}">{{ cashbook.name }}</a>
-		</td>
-	</tr>
-	}
-</table>
+<app-cashbook-form (cashbookCreated)="loadCashbooks()" />
+<h3 class="text-2xl">Pick a Cashbook</h3>
+<p-table [value]="cashbooks()" [tableStyle]="{}">
+  <ng-template #header>
+
+    <tr>
+      <th>
+        ID
+      </th>
+      <th>
+        Name
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-cashbook>
+    <tr>
+      <td>
+        {{ cashbook.id }}
+      </td>
+      <td>
+        <a href="cashbooks/{{ cashbook.id}}">{{ cashbook.name }}</a>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
 
 
-{{model |json}}
-
-<form (ngSubmit)="onSubmit()" #actorForm="ngForm">
-	<input type="text" [(ngModel)]="model.name" name="name" #name="ngModel" />
-	<input type="submit" value="Add new Cashbook" />
-</form>

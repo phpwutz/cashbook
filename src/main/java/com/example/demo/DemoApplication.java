@@ -74,11 +74,13 @@ public class DemoApplication {
 	}
 
 	@PostMapping(path = "/cashbooks/add")
-	public @ResponseBody Cashbook addNewCashbook(@RequestBody CreateCashbookDto dto) {
+	public @ResponseBody CashbookDto addNewCashbook(@RequestBody CreateCashbookDto dto) {
+		Currency currency = currencyRepository.findById(dto.currency_id).orElseThrow();
 		Cashbook c = new Cashbook();
 		c.setName(dto.name);
+		c.setCurrency(currency);
 		cashbookRepository.save(c);
-		return c;
+		return CashbookDto.fromEntity(c);
 	}
 
 	@PostMapping(path = "/currencies/add")

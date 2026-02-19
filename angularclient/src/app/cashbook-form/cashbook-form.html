@@ -1,0 +1,18 @@
+<form (ngSubmit)="onSubmit()" #actorForm="ngForm" class="card p-2">
+  <input type="text" pInputText [(ngModel)]="model.name" name="name" #name="ngModel" placeholder="Title"/>
+
+  <p-select name="currency_id" [options]="currencies()" [(ngModel)]="model.currency_id" optionLabel="Currency"
+            optionValue="id"
+            [filter]="true" filterBy="iso4217Name"
+            required
+            [showClear]="true" placeholder="Currency" class="w-full md:w-56">
+    <ng-template #selectedItem let-selectedOption>
+      {{ selectedOption.iso4217Name }}
+    </ng-template>
+    <ng-template let-selectedOption #item>
+      {{ selectedOption.iso4217Name }}
+    </ng-template>
+  </p-select>
+
+  <p-button type="submit"> Add new Cashbook</p-button>
+</form>

@@ -11,19 +11,19 @@
 <p-table [value]="entries()" [tableStyle]="{ 'min-width': '50rem' }">
   <ng-template #header>
     <tr>
-      <th>
+      <th class="w-6">
         ID
       </th>
       <th>
         Name
       </th>
-      <th>
+      <th class="w-16">
         Date
       </th>
-      <th>
+      <th class="w-36">
         Amount IN
       </th>
-      <th>
+      <th class="w-36">
         Amount OUT
       </th>
     </tr>
@@ -39,13 +39,28 @@
       <td>
         {{ entry.calyear }}-{{ entry.calmonth}}-{{ entry.calday }}
       </td>
-      <td>
-        {{ entry.amountIn }}
+      <td style="text-align: right">
+        {{ entry.amountIn | currency }}
       </td>
-      <td>
-        {{ entry.amountOut }}
+      <td style="text-align: right">
+        {{ entry.amountOut | currency }}
       </td>
     </tr>
 
+  </ng-template>
+  <ng-template #footer>
+    <tr>
+      <td>Sum:</td>
+      <td>
+      </td>
+      <td>
+      </td>
+      <td style="text-align: right">
+        {{totalAmountIn() | currency}}
+      </td>
+      <td style="text-align: right">
+        {{totalAmountOut() | currency }}
+      </td>
+    </tr>
   </ng-template>
 </p-table>

@@ -7,6 +7,7 @@ export type Cashbook = {
 
 export class CreateCashbookDto {
     constructor(
-        public name: string
+        public name: string,
+        public currency_id: number,
     ){}
 }

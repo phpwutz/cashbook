@@ -1,4 +1,4 @@
-import {Component, Inject, inject, signal} from '@angular/core';
+import {Component, computed, Inject, inject, signal} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import {map, merge, Subject, switchMap} from 'rxjs';
@@ -7,10 +7,12 @@ import {DatePickerModule} from 'primeng/datepicker';
 import {TableModule} from 'primeng/table';
 import {CashbookEntry} from '../cashbook-entry-form/cashbook-entry';
 import {HttpClient} from '@angular/common/http';
+import {InputNumberModule} from 'primeng/inputnumber';
+import {CurrencyPipe} from '@angular/common';
 
 @Component({
   selector: 'app-cashbook-detail',
-  imports: [CashbookEntryForm, DatePickerModule, TableModule],
+  imports: [CurrencyPipe, CashbookEntryForm, DatePickerModule, TableModule, InputNumberModule],
   templateUrl: './cashbook-detail.html',
   styleUrl: './cashbook-detail.css',
 })
@@ -31,7 +33,7 @@ export class CashbookDetail {
   private reload$ = new Subject<void>();
   protected entries = toSignal(
     merge(
-      this.route.data.pipe(map(d => d['entries'])),  // initial load
+      // this.route.data.pipe(map(d => d['entries'])),  // initial load
       this.reload$.pipe(
         switchMap(() =>
           this.http.get<CashbookEntry[]>(
@@ -45,4 +47,10 @@ export class CashbookDetail {
   reloadEntries= () =>{
     this.reload$.next();
   }
+  protected totalAmountIn = computed(() =>
+    this.entries().reduce((sum, entry) => sum + (entry.amountIn ?? 0), 0)
+  );
+  protected totalAmountOut = computed(() =>
+    this.entries().reduce((sum, entry) => sum + (entry.amountOut ?? 0), 0)
+  );
 }

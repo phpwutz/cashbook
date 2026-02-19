@@ -6,7 +6,7 @@ public class CurrencyDto {
 
 	public Long id;
 
-	private String iso4217Name;
+	public String iso4217Name;
 	public Integer divisor;
 
 	public static CurrencyDto fromEntity(Currency ce) {
