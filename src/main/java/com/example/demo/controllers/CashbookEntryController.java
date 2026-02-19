@@ -1,8 +1,11 @@
 package com.example.demo.controllers;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,15 +35,25 @@ public class CashbookEntryController {
 	@PostMapping(path = "/cashbooks/{id}/add_entry")
 	public @ResponseBody ResponseEntity<?> addEntryToCashbook(@RequestBody CreateCashbookEntryDto dto) {
 		CashbookEntry ce = new CashbookEntry();
-		Cashbook cashbook = cashbookRepository.findById(dto.cashbook_id).orElseThrow();
+		Optional<Cashbook> cashbook = cashbookRepository.findById(dto.cashbook_id);
+		BeanPropertyBindingResult errors = new BeanPropertyBindingResult(ce, "cashbookentry");
+
+		if (cashbook.isPresent()) {
+			ce.setCashbook(cashbook.get());
+		} else {
+			errors.addError(new FieldError("cashbookentry", // object name
+					"cashbook_id", // field name
+					dto.cashbook_id, // rejected value
+					false, null, null, "Invalid cashbook id" // default message
+			));
+
+		}
 		ce.setAmountIn(dto.amountIn);
 		ce.setAmountOut(dto.amountOut);
 		ce.setCalday(dto.calday);
 		ce.setCalmonth(dto.calmonth);
 		ce.setCalyear(dto.calyear);
 		ce.setDescription(dto.description);
-		ce.setCashbook(cashbook);
-		BeanPropertyBindingResult errors = new BeanPropertyBindingResult(ce, "cashbookentry");
 		cashbookEntryValidator.validate(ce, errors);
 		if (errors.hasErrors()) {
 			return ResponseEntity.badRequest().body(errors.getAllErrors());

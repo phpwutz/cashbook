@@ -43,9 +43,7 @@ public class CashbookController {
 	@PostMapping(path = "/cashbooks/add")
 	public @ResponseBody CashbookDto addNewCashbook(@RequestBody CreateCashbookDto dto) {
 		Currency currency = currencyRepository.findById(dto.currency_id).orElseThrow();
-		Cashbook c = new Cashbook();
-		c.setName(dto.name);
-		c.setCurrency(currency);
+		Cashbook c = new Cashbook(dto.name, currency);
 		cashbookRepository.save(c);
 		return CashbookDto.fromEntity(c);
 	}

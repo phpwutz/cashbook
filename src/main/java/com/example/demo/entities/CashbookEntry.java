@@ -19,15 +19,15 @@ public class CashbookEntry {
 	private Cashbook cashbook;
 
 	private int calyear;
-	
+
 	private int calmonth;
-	
+
 	private int calday;
-	
+
 	private String description;
-	
+
 	private int amountIn;
-	
+
 	private int amountOut;
 
 	public Cashbook getCashbook() {

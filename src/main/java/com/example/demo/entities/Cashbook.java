@@ -12,7 +12,11 @@ import jakarta.persistence.OneToMany;
 
 @Entity
 public class Cashbook {
-
+	public Cashbook(String name, Currency currency) {
+		this.name = name;
+		this.currency = currency;
+	}
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long id;
