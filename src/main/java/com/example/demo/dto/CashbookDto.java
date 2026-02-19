@@ -2,7 +2,6 @@ package com.example.demo.dto;
 
 import com.example.demo.entities.Cashbook;
 
-import jakarta.persistence.Entity;
 
 public class CashbookDto {
 

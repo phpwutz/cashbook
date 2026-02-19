@@ -10,15 +10,6 @@ import {CardModule} from 'primeng/card';
 import {InputNumberModule} from 'primeng/inputnumber';
 import {FluidModule} from 'primeng/fluid';
 import {ButtonModule} from 'primeng/button';
-import {toSignal} from '@angular/core/rxjs-interop';
-import {map} from 'rxjs';
-import {ActivatedRoute} from '@angular/router';
-
-enum ViewMode {
-  Month = "month",
-  Year = "year",
-}
-
 
 @Component({
   selector: 'app-cashbook-entry-form',
