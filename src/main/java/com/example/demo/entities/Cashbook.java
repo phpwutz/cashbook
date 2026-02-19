@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 
 @Entity
@@ -17,6 +18,18 @@ public class Cashbook {
 	private Long id;
 
 	private String name;
+
+	@ManyToOne()
+	@JoinColumn(name = "currency_id")
+	private Currency currency;
+
+	public Currency getCurrency() {
+		return currency;
+	}
+
+	public void setCurrency(Currency currency) {
+		this.currency = currency;
+	}
 
 	@OneToMany(mappedBy = "cashbook")
 	private List<CashbookEntry> entries;

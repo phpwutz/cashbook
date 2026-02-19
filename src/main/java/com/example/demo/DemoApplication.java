@@ -24,10 +24,14 @@ import com.example.demo.dto.CashbookDto;
 import com.example.demo.dto.CashbookEntryDto;
 import com.example.demo.dto.CreateCashbookDto;
 import com.example.demo.dto.CreateCashbookEntryDto;
+import com.example.demo.dto.CreateCurrencyDto;
+import com.example.demo.dto.CurrencyDto;
 import com.example.demo.entities.Cashbook;
 import com.example.demo.entities.CashbookEntry;
+import com.example.demo.entities.Currency;
 import com.example.demo.repositories.CashbookEntryRepository;
 import com.example.demo.repositories.CashbookRepository;
+import com.example.demo.repositories.CurrencyRepository;
 
 @SpringBootApplication
 @RestController
@@ -36,6 +40,9 @@ public class DemoApplication {
 	private CashbookRepository cashbookRepository;
 	@Autowired
 	private CashbookEntryRepository cashbookEntryRepository;
+
+	@Autowired
+	private CurrencyRepository currencyRepository;
 
 	@Bean
 	public WebMvcConfigurer corsConfigurer() {
@@ -72,6 +79,23 @@ public class DemoApplication {
 		c.setName(dto.name);
 		cashbookRepository.save(c);
 		return c;
+	}
+
+	@PostMapping(path = "/currencies/add")
+	public @ResponseBody Currency addNewCurrency(@RequestBody CreateCurrencyDto dto) {
+		Currency c = new Currency();
+		c.setIso4217Name(dto.iso4217Name);
+		c.setDivisor(dto.divisor);
+		currencyRepository.save(c);
+		return c;
+	}
+
+	@GetMapping(path = "/currencies/list")
+	public @ResponseBody List<CurrencyDto> getCurrenciesList() {
+		Stream<Currency> s = StreamSupport.stream(currencyRepository.findAll().spliterator(), false);
+		return s.map(cb -> {
+			return CurrencyDto.fromEntity(cb);
+		}).toList();
 	}
 
 	@PostMapping(path = "/cashbooks/{id}/add_entry")
