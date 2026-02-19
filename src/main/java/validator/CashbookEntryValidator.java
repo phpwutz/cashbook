@@ -1,9 +1,8 @@
 package validator;
 
+import org.lkoell.cashbook.entities.CashbookEntry;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
-
-import com.example.demo.entities.CashbookEntry;
 
 public class CashbookEntryValidator implements Validator {
 
@@ -21,6 +20,9 @@ public class CashbookEntryValidator implements Validator {
 		}
 		if (cashbookEntry.getAmountOut() < 0) {
 			errors.rejectValue("amountOut", "amountIn.mustBePositive", "Amount out must be a positive value");
+		}
+		if (cashbookEntry.getDescription().trim().length() == 0) {
+			errors.rejectValue("description", "description.cannotBeEmpty", "Description cannot be empty");
 		}
 	}
 

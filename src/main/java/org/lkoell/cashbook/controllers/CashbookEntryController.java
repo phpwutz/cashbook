@@ -1,7 +1,13 @@
-package com.example.demo.controllers;
+package org.lkoell.cashbook.controllers;
 
 import java.util.Optional;
 
+import org.lkoell.cashbook.dto.CashbookEntryDto;
+import org.lkoell.cashbook.dto.CreateCashbookEntryDto;
+import org.lkoell.cashbook.entities.Cashbook;
+import org.lkoell.cashbook.entities.CashbookEntry;
+import org.lkoell.cashbook.repositories.CashbookEntryRepository;
+import org.lkoell.cashbook.repositories.CashbookRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BeanPropertyBindingResult;
@@ -12,12 +18,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
-import com.example.demo.dto.CashbookEntryDto;
-import com.example.demo.dto.CreateCashbookEntryDto;
-import com.example.demo.entities.Cashbook;
-import com.example.demo.entities.CashbookEntry;
-import com.example.demo.repositories.CashbookEntryRepository;
-import com.example.demo.repositories.CashbookRepository;
+
 import validator.CashbookEntryValidator;
 
 @RestController

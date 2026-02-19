@@ -1,4 +1,4 @@
-package com.example.demo.entities;
+package org.lkoell.cashbook.entities;
 
 import java.util.List;
 
@@ -12,6 +12,8 @@ import jakarta.persistence.OneToMany;
 
 @Entity
 public class Cashbook {
+	public Cashbook() {
+	}
 	public Cashbook(String name, Currency currency) {
 		this.name = name;
 		this.currency = currency;

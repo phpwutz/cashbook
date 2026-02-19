@@ -4,8 +4,16 @@
     <div class="p-2 w-full">
       <div class="w-full mt-2">
         <label class="mb-2 font-bold block" for="description">Booking Text</label>
-        <input class="w-full" id="description" name="description" pInputText [(ngModel)]="model.description"
+        <input class="w-full" id="description" name="description" pInputText
+               #descriptionCtrl="ngModel"
+               [(ngModel)]="model.description"
                autocomplete="off"/>
+
+        @if (descriptionCtrl.errors?.['backend']) {
+          <p-message severity="error" size="small" variant="simple">
+            {{ descriptionCtrl.errors?.['backend'] }}
+          </p-message>
+        }
       </div>
       <div class="w-full mt-2">
         <label class="mb-2 font-bold block" for="caldate">Date</label>
@@ -24,9 +32,9 @@
                          [maxFractionDigits]="2"
           />
           @if (amountInCtrl.errors?.['backend']) {
-            <small class="p-error block mt-1">
+            <p-message severity="error" size="small" variant="simple">
               {{ amountInCtrl.errors?.['backend'] }}
-            </small>
+            </p-message>
           }
         </div>
         <div>
@@ -39,9 +47,9 @@
                          [maxFractionDigits]="2"></p-inputnumber>
 
           @if (amountOutCtrl.errors?.['backend']) {
-            <small class="p-error block mt-1">
+            <p-message severity="error" size="small" variant="simple">
               {{ amountOutCtrl.errors?.['backend'] }}
-            </small>
+            </p-message>
           }
         </div>
       </div>

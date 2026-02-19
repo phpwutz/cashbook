@@ -1,4 +1,4 @@
-package com.example.demo.entities;
+package org.lkoell.cashbook.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

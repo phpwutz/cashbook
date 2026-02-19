@@ -10,6 +10,7 @@ import {CardModule} from 'primeng/card';
 import {InputNumberModule} from 'primeng/inputnumber';
 import {FluidModule} from 'primeng/fluid';
 import {ButtonModule} from 'primeng/button';
+import {Message} from 'primeng/message';
 
 @Component({
   selector: 'app-cashbook-entry-form',
@@ -21,7 +22,8 @@ import {ButtonModule} from 'primeng/button';
     ButtonModule,
     DatePickerModule,
     FluidModule,
-    CardModule
+    CardModule,
+    Message
   ],
   templateUrl: './cashbook-entry-form.html',
   styleUrl: './cashbook-entry-form.css',

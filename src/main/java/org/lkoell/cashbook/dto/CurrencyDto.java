@@ -1,6 +1,6 @@
-package com.example.demo.dto;
+package org.lkoell.cashbook.dto;
 
-import com.example.demo.entities.Currency;
+import org.lkoell.cashbook.entities.Currency;
 
 public class CurrencyDto {
 

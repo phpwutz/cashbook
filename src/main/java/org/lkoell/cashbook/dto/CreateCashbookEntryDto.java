@@ -1,4 +1,4 @@
-package com.example.demo.dto;
+package org.lkoell.cashbook.dto;
 
 public class CreateCashbookEntryDto {
 	public Long cashbook_id;

@@ -1,9 +1,8 @@
 package validator;
 
+import org.lkoell.cashbook.entities.Cashbook;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
-
-import com.example.demo.entities.Cashbook;
 
 public class CashbookValidator implements Validator {
 
