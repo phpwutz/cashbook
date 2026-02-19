@@ -16,7 +16,6 @@ import {Button} from 'primeng/button';
   selector: 'app-cashbook-form',
   imports: [
     FormsModule,
-    JsonPipe,
     ReactiveFormsModule,
     SelectModule,
     InputText,

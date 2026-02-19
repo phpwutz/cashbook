@@ -1,0 +1,15 @@
+package com.example.demo;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import validator.CashbookEntryValidator;
+
+@Configuration
+public class AppConfig implements WebMvcConfigurer {
+	@Bean
+	public CashbookEntryValidator cashbookEntryValidator() {
+		return new CashbookEntryValidator();
+	}
+}

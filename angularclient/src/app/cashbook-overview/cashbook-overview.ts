@@ -8,7 +8,7 @@ import {TableModule} from 'primeng/table';
 
 @Component({
   selector: 'app-cashbook-overview',
-  imports: [FormsModule, CashbookForm, CurrencyPipe, TableModule],
+  imports: [FormsModule, CashbookForm, TableModule],
   templateUrl: './cashbook-overview.html',
   styleUrl: './cashbook-overview.css',
 })

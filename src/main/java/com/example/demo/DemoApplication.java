@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,6 +35,8 @@ import com.example.demo.repositories.CashbookEntryRepository;
 import com.example.demo.repositories.CashbookRepository;
 import com.example.demo.repositories.CurrencyRepository;
 
+import validator.CashbookEntryValidator;
+
 @SpringBootApplication
 @RestController
 public class DemoApplication {
@@ -43,6 +47,9 @@ public class DemoApplication {
 
 	@Autowired
 	private CurrencyRepository currencyRepository;
+
+	@Autowired
+	private CashbookEntryValidator cashbookEntryValidator;
 
 	@Bean
 	public WebMvcConfigurer corsConfigurer() {
@@ -101,10 +108,9 @@ public class DemoApplication {
 	}
 
 	@PostMapping(path = "/cashbooks/{id}/add_entry")
-	public @ResponseBody CashbookEntryDto addEntryToCashbook(@RequestBody CreateCashbookEntryDto dto) {
+	public @ResponseBody ResponseEntity<?> addEntryToCashbook(@RequestBody CreateCashbookEntryDto dto) {
 		CashbookEntry ce = new CashbookEntry();
 		Cashbook cashbook = cashbookRepository.findById(dto.cashbook_id).orElseThrow();
-
 		ce.setAmountIn(dto.amountIn);
 		ce.setAmountOut(dto.amountOut);
 		ce.setCalday(dto.calday);
@@ -112,8 +118,13 @@ public class DemoApplication {
 		ce.setCalyear(dto.calyear);
 		ce.setDescription(dto.description);
 		ce.setCashbook(cashbook);
+		BeanPropertyBindingResult errors = new BeanPropertyBindingResult(ce, "cashbookentry");
+		cashbookEntryValidator.validate(ce, errors);
+		if (errors.hasErrors()) {
+			return ResponseEntity.badRequest().body(errors.getAllErrors());
+		}
 		cashbookEntryRepository.save(ce);
-		return CashbookEntryDto.fromEntity(ce);
+		return ResponseEntity.ok(CashbookEntryDto.fromEntity(ce));
 	}
 
 	@GetMapping(path = "/cashbooks/{id}/entries")
