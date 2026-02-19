@@ -1,6 +1,8 @@
 <h2 class="text-2xl font-bold">Cashbook: {{ cashbook()?.name }}</h2>
 
-<app-cashbook-entry-form [cashbook_id]="cashbook()?.id" (entryCreated)="reloadEntries()" />
+<app-cashbook-entry-form [cashbook_id]="cashbook()?.id"
+                         [currency_divisor]="cashbook()?.currency_divisor"
+                         (entryCreated)="reloadEntries()"/>
 
 <p-table [value]="entries()" [tableStyle]="{}">
   <ng-template #header>
@@ -28,16 +30,16 @@
         {{ entry.id }}
       </td>
       <td>
-        {{ entry.description}}
+        {{ entry.description }}
       </td>
       <td>
-        {{ entry.calyear }}-{{ entry.calmonth}}-{{ entry.calday }}
+        {{ entry.calyear }}-{{ entry.calmonth }}-{{ entry.calday }}
       </td>
       <td style="text-align: right">
-        {{ entry.amountIn | currency }}
+        {{ entry.amountIn / cashbook().currency_divisor | currency: cashbook().currency_code }}
       </td>
       <td style="text-align: right">
-        {{ entry.amountOut | currency }}
+        {{ entry.amountOut / cashbook().currency_divisor | currency: cashbook().currency_code }}
       </td>
     </tr>
 
@@ -50,10 +52,10 @@
       <td>
       </td>
       <td style="text-align: right">
-        {{totalAmountIn() | currency}}
+        {{ totalAmountIn() / cashbook().currency_divisor | currency: cashbook().currency_code }}
       </td>
       <td style="text-align: right">
-        {{totalAmountOut() | currency }}
+        {{ totalAmountOut() / cashbook().currency_divisor | currency: cashbook().currency_code }}
       </td>
     </tr>
   </ng-template>

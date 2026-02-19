@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Inject, Input, Output, signal} from '@angular/core';
+import {Component, EventEmitter, inject, Inject, Input, Output, signal} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 
 import {CreateCashbookEntry} from './cashbook-entry';
@@ -10,6 +10,9 @@ import {CardModule} from 'primeng/card';
 import {InputNumberModule} from 'primeng/inputnumber';
 import {FluidModule} from 'primeng/fluid';
 import {ButtonModule} from 'primeng/button';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {map} from 'rxjs';
+import {ActivatedRoute} from '@angular/router';
 enum ViewMode{
   Month = "month",
   Year = "year",
@@ -35,6 +38,8 @@ export class CashbookEntryForm {
   model!: CreateCashbookEntry;
   @Output() entryCreated = new EventEmitter<CreateCashbookEntry>();
   @Input({required: true}) cashbook_id!: string;
+  @Input({required: true}) currency_divisor!: number;
+  private route = inject(ActivatedRoute);
 
   constructor(
     @Inject(HttpClient) protected http: HttpClient,
@@ -45,9 +50,12 @@ export class CashbookEntryForm {
 
   onSubmit() {
     console.log('submit', this.model);
+    console.log(this.currency_divisor);
     this.http.post('/api/cashbooks/' + parseInt(this.cashbook_id) + '/add_entry', {
       ...this.model,
       caldate: null,
+      amountIn: this.model.amountIn * this.currency_divisor,
+      amountOut: this.model.amountOut * this.currency_divisor,
       calday: this.model.caldate.getDate(),
       calmonth: this.model.caldate.getMonth() + 1,
       calyear: this.model.caldate.getFullYear(),
